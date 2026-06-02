@@ -8864,26 +8864,60 @@
         showToast(`批量导出完成：${selected.length} 条。`);
       });
 
-      document.getElementById("bulkStatusBtn").addEventListener("click", () => {
-        if (!assertPermission("bulk_update_status", "仅管理员可批量修改状态。")) return;
-        const selected = app.users.filter((u) => app.selectedUserIds.includes(u.id));
-        selected.forEach((u) => {
-          u.status = "轻度关注";
-          u.metricValues = createMetricValuesByStatus("轻度关注");
+      document.getElementById(“bulkStatusBtn”).addEventListener(“click”, async function() {
+        if (!assertPermission(“bulk_update_status”, “仅管理员可批量修改状态。”)) { return; }
+        var selected = app.users.filter(function(u) { return app.selectedUserIds.includes(u.id); });
+        if (!selected.length) { return; }
+        var ids = selected.map(function(u) { return u.id; });
+
+        var backendOnline = await probeBackendHealth();
+        if (backendOnline && app.authToken) {
+          try {
+            await apiRequest(“/users/batch/update-status”, {
+              method: “POST”,
+              body: { ids: ids, status: “轻度关注” }
+            });
+            await loadUsersFromBackend({ silent: true });
+            showToast(“已将 “ + ids.length + “ 条档案更新为”轻度关注”。”);
+            return;
+          } catch (e) {
+            showToast(“后端同步失败：” + e.message + “，已本地更新。”);
+          }
+        }
+
+        selected.forEach(function(u) {
+          u.status = “轻度关注”;
+          u.metricValues = createMetricValuesByStatus(“轻度关注”);
         });
         renderConsole();
-        showToast(`已将 ${selected.length} 条档案更新为“轻度关注”。`);
+        showToast(“离线模式：已将 “ + ids.length + “ 条档案更新为”轻度关注”。”);
       });
 
-      document.getElementById("bulkAssignBtn").addEventListener("click", () => {
-        if (!assertPermission("bulk_assign_staff", "仅管理员可批量分配服务人员。")) return;
-        const selected = app.users.filter((u) => app.selectedUserIds.includes(u.id));
-        const assignee = app.loggedInUser?.staffName || app.loggedInUser?.name || "未分配";
-        selected.forEach((u) => {
-          u.staff = assignee;
-        });
+      document.getElementById("bulkAssignBtn").addEventListener("click", async function() {
+        if (!assertPermission("bulk_assign_staff", "仅管理员可批量分配服务人员。")) { return; }
+        var selected = app.users.filter(function(u) { return app.selectedUserIds.includes(u.id); });
+        if (!selected.length) { return; }
+        var assignee = app.loggedInUser && (app.loggedInUser.staffName || app.loggedInUser.name) || "未分配";
+        var ids = selected.map(function(u) { return u.id; });
+
+        var backendOnline = await probeBackendHealth();
+        if (backendOnline && app.authToken) {
+          try {
+            await apiRequest("/users/batch/assign-staff", {
+              method: "POST",
+              body: { ids: ids, staff: assignee }
+            });
+            await loadUsersFromBackend({ silent: true });
+            showToast("已将 " + ids.length + " 条档案分配给 " + assignee + "。");
+            return;
+          } catch (e) {
+            showToast("后端同步失败：" + e.message + "，已本地更新。");
+          }
+        }
+
+        selected.forEach(function(u) { u.staff = assignee; });
         renderConsole();
-        showToast(`已将 ${selected.length} 条档案分配给 ${assignee}。`);
+        showToast("离线模式：已将 " + ids.length + " 条档案分配给 " + assignee + "。");
       });
 
       document.getElementById("backToListBtn").addEventListener("click", () => setView("dashboard", { panelId: "listPanel" }));
