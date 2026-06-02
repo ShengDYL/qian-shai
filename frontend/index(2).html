@@ -6365,25 +6365,43 @@
       }, 360);
     }
 
-    function simulateCollectionResult() {
-      const user = getSelectedUser();
-      if (!user) return;
+    async function simulateCollectionResult() {
+      var user = getSelectedUser();
+      if (!user) { return; }
       user.lastObserve = formatDateForNow();
-      const latestAssessment = computeAssessment(user);
-      const direction = latestAssessment.level === "重点关注" ? 3 : 1;
+      var latestAssessment = computeAssessment(user);
+
+      var backendOnline = await probeBackendHealth();
+      if (backendOnline && app.authToken) {
+        try {
+          await apiRequest("/observations/" + encodeURIComponent(user.id), {
+            method: "POST",
+            body: {
+              gaitScore: latestAssessment.gaitScore,
+              voiceScore: latestAssessment.voiceScore,
+              eegScore: latestAssessment.eegScore,
+              compositeScore: latestAssessment.compositeScore,
+              level: latestAssessment.level,
+              factors: latestAssessment.weakMetrics.slice(0, 3).map(function(m) { return m.name + '需关注'; }),
+              suggestions: [latestAssessment.suggestion]
+            }
+          });
+        } catch (e) {
+          console.warn("采集结果同步失败:", e);
+        }
+      }
+
+      var direction = latestAssessment.level === "重点关注" ? 3 : 1;
       user.history.push({
         date: user.lastObserve.slice(5, 10),
         score: clamp(latestAssessment.compositeScore + randomBetween(-direction, direction), 42, 95)
       });
       user.history = user.history.slice(-12);
-      user.reports.unshift({
-        name: `采集报告（${user.lastObserve.slice(0, 10)}）`,
-        note: "新生成 · 待复核"
-      });
+      user.reports.unshift({ name: "采集报告（" + user.lastObserve.slice(0, 10) + "）", note: "新生成 · 待复核" });
       user.reports = user.reports.slice(0, 10);
       app.manualMessages.unshift({
         type: "report",
-        title: `新报告生成：${displayName(user.name)}`,
+        title: "新报告生成：" + displayName(user.name),
         content: "采集流程完成，报告已同步到报告中心。",
         time: user.lastObserve,
         userId: user.id,
@@ -6392,7 +6410,7 @@
       app.manualMessages = app.manualMessages.slice(0, 6);
       renderMessageCenter();
       renderConsole();
-      if (isUserRole()) renderUserPortal();
+      if (isUserRole()) { renderUserPortal(); }
       showToast("采集流程完成，结果已同步。");
     }
 
