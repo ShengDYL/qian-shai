@@ -6485,62 +6485,55 @@
     }
 
     async function upsertUserFromForm() {
-      const name = document.getElementById("formName").value.trim();
-      const gender = document.getElementById("formGender").value;
-      const age = toNumber(document.getElementById("formAge").value, 0);
-      const id = document.getElementById("formId").value.trim();
-      const phone = document.getElementById("formPhone").value.trim();
-      const email = document.getElementById("formEmail").value.trim();
-      const staff = document.getElementById("formStaff").value.trim();
-      const region = document.getElementById("formRegion").value.trim() || "南昌东湖";
-      const status = document.getElementById("formStatus").value;
-      const note = document.getElementById("formNote").value.trim();
-      const errEl = document.getElementById("userFormError");
+      var name = document.getElementById("formName").value.trim();
+      var gender = document.getElementById("formGender").value;
+      var age = toNumber(document.getElementById("formAge").value, 0);
+      var id = document.getElementById("formId").value.trim();
+      var phone = document.getElementById("formPhone").value.trim();
+      var email = document.getElementById("formEmail").value.trim();
+      var staff = document.getElementById("formStaff").value.trim();
+      var region = document.getElementById("formRegion").value.trim() || "南昌东湖";
+      var status = document.getElementById("formStatus").value;
+      var note = document.getElementById("formNote").value.trim();
+      var errEl = document.getElementById("userFormError");
 
       if (!name || !id || age < 1 || !staff) {
         showMessage(errEl, "请完整填写姓名、编号、年龄和服务人员。", "error");
         return;
       }
 
-      const duplicate = app.users.find((u) => u.id === id && u.id !== app.editingUserId);
-      if (duplicate) {
-        showMessage(errEl, "编号已存在，请更换唯一编号。", "error");
-        return;
-      }
+      var backendOnline = await probeBackendHealth();
 
-      const avatar = document.getElementById("formAvatarPreview").src || defaultAvatar;
-      const payload = {
-        id,
-        name,
-        gender,
-        age,
-        phone,
-        email,
-        staff,
-        region,
-        status,
-        note,
-        avatarUrl: avatar
-      };
-
-      const backendOnline = await probeBackendHealth();
       if (backendOnline && app.authToken) {
+        // API-first: call backend before touching local state
         try {
           if (app.editingUserId) {
-            await apiRequest(`/users/${encodeURIComponent(app.editingUserId)}`, { method: "PUT", body: payload });
+            await apiRequest("/users/" + encodeURIComponent(app.editingUserId), {
+              method: "PUT",
+              body: { name: name, gender: gender, age: age, phone: phone, email: email, staff: staff, region: region, status: status, note: note }
+            });
           } else {
-            await apiRequest("/users", { method: "POST", body: payload });
+            await apiRequest("/users", {
+              method: "POST",
+              body: { id: id, name: name, gender: gender, age: age, phone: phone, email: email, staff: staff, region: region, status: status, note: note }
+            });
           }
+          closeUserModal();
+          showToast(app.editingUserId ? "用户信息已更新。" : "新增成功。");
+          await loadUsersFromBackend({ silent: true });
+          renderConsole();
+          return;
         } catch (error) {
           showMessage(errEl, error.message || "保存失败，请稍后重试。", "error");
           return;
         }
       }
 
+      // Offline mode: update local state directly
       if (app.editingUserId) {
-        const user = getUserById(app.editingUserId);
-        if (!user) return;
-        const oldId = user.id;
+        var user = getUserById(app.editingUserId);
+        if (!user) { return; }
+        var oldId = user.id;
         user.name = name;
         user.gender = gender;
         user.age = age;
@@ -6551,39 +6544,26 @@
         user.region = region;
         user.status = status;
         user.note = note;
-        user.avatar = avatar;
         user.lastObserve = formatDateForNow();
-        user.metricValues = createMetricValuesByStatus(status);
-        const assess = computeAssessment(user);
-        user.history = buildHistoryByScore(assess.compositeScore);
-        if (app.selectedUserId === oldId) app.selectedUserId = id;
-        showToast("用户信息已更新。");
+        if (app.selectedUserId === oldId) { app.selectedUserId = id; }
       } else {
-        const newUser = createUser({
-          id,
-          name,
-          gender,
-          age,
-          phone,
-          email,
-          staff,
-          region,
-          lastObserve: formatDateForNow(),
-          status,
-          note,
-          avatar
+        var duplicate = app.users.find(function(u) { return u.id === id; });
+        if (duplicate) {
+          showMessage(errEl, "编号已存在，请更换唯一编号。", "error");
+          return;
+        }
+        var newUser = createUser({
+          id: id, name: name, gender: gender, age: age, phone: phone,
+          email: email, staff: staff, region: region,
+          status: status || "轻度关注", note: note,
+          lastObserve: formatDateForNow()
         });
-        const assess = computeAssessment(newUser);
-        newUser.history = buildHistoryByScore(assess.compositeScore);
         app.users.unshift(newUser);
         app.selectedUserId = newUser.id;
-        showToast("新增用户成功。列表已更新。");
       }
 
       closeUserModal();
-      if (backendOnline && app.authToken) {
-        await loadUsersFromBackend({ silent: true });
-      }
+      showToast("离线模式，数据未同步至数据库。");
       renderConsole();
     }
 
