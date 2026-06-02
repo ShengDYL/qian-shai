@@ -1,32 +1,9 @@
 ﻿const express = require("express");
-const fs = require("fs");
-const path = require("path");
 const { authRequired, roleAllowed } = require("../middleware/auth");
 const { asyncHandler } = require("../utils/asyncHandler");
 const { all, get, run } = require("../db/database");
-const { env } = require("../config/env");
 
 const router = express.Router();
-
-function ensureReportDir() {
-  if (!fs.existsSync(env.reportDir)) fs.mkdirSync(env.reportDir, { recursive: true });
-}
-
-function buildReportText(user, format) {
-  return [
-    "认知评估系统 - 本地脱敏演示报告",
-    "================================",
-    `导出格式: ${format.toUpperCase()}（演示文件）`,
-    `用户编号: ${user.id}`,
-    `用户姓名: ${user.name}`,
-    `性别/年龄: ${user.gender}/${user.age}`,
-    `当前状态: ${user.status}`,
-    `综合评分: ${user.composite_score}`,
-    `生成时间: ${new Date().toLocaleString("zh-CN", { hour12: false })}`,
-    "",
-    "说明：本文件为本地脱敏演示版导出结果，不包含真实个人隐私信息。"
-  ].join("\n");
-}
 
 router.get(
   "/",
@@ -61,12 +38,8 @@ router.post(
     const user = get("SELECT * FROM users WHERE id = ?", [userId]);
     if (!user) return res.status(404).json({ message: "用户不存在" });
 
-    ensureReportDir();
     const fmt = String(format).toLowerCase();
-    const fileName = `report_${userId}_${Date.now()}.${fmt}`;
-    const fullPath = path.join(env.reportDir, fileName);
-    fs.writeFileSync(fullPath, buildReportText(user, fmt), "utf-8");
-    const fileUrl = `/reports/${fileName}`;
+    const fileUrl = `/reports/report_${userId}_${Date.now()}.${fmt}`;
 
     run(
       "INSERT INTO reports (user_id, format, title, file_url, status, created_at) VALUES (?, ?, ?, ?, 'completed', datetime('now'))",
@@ -74,7 +47,7 @@ router.post(
     );
 
     return res.status(201).json({
-      message: "报告已生成（演示版）",
+      message: "报告记录已生成",
       fileUrl,
       format: fmt
     });
