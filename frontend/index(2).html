@@ -6227,20 +6227,35 @@
     }
 
     function updateRoleUi() {
-      const rolePill = document.getElementById("currentRolePill");
-      if (!rolePill) return;
-      const role = app.currentRole;
-      rolePill.textContent = role ? `角色：${roleLabel(role)}` : "角色：未登录";
-      const disabledWhenNoPermission = [
+      var rolePill = document.getElementById("currentRolePill");
+      var role = app.currentRole;
+
+      if (rolePill) {
+        rolePill.textContent = role ? "角色：" + roleLabel(role) : "角色：未登录";
+      }
+
+      var disabledWhenNoPermission = [
         { id: "importBtn", action: "import_data" },
         { id: "openRawBtnTop", action: "open_raw" },
+        { id: "bulkExportBtn", action: "bulk_export" },
+        { id: "bulkStatusBtn", action: "bulk_update_status" },
+        { id: "bulkAssignBtn", action: "bulk_assign_staff" },
+        { id: "openAddUserBtn", action: "import_data" },
+        { id: "exportPdfTopBtn", action: "export_report" },
+        { id: "exportWordTopBtn", action: "export_report" },
+        { id: "userPortalExportPdfBtn", action: "export_report" },
+        { id: "userPortalExportWordBtn", action: "export_report" },
         { id: "startCollectionBtn", action: "start_collection" }
       ];
-      disabledWhenNoPermission.forEach((item) => {
-        const btn = document.getElementById(item.id);
-        if (!btn) return;
-        const allow = Boolean(app.loggedInUser) && canAccess(item.action);
+
+      disabledWhenNoPermission.forEach(function(item) {
+        var btn = document.getElementById(item.id);
+        if (!btn) { return; }
+        var allow = Boolean(app.loggedInUser) && canAccess(item.action);
         btn.disabled = !allow;
+        btn.style.opacity = allow ? "" : "0.5";
+        btn.style.cursor = allow ? "" : "not-allowed";
+        btn.title = allow ? "" : "当前角色无权限";
       });
     }
 
