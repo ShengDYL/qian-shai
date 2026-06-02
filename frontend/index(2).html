@@ -5131,6 +5131,15 @@
           }
         }
         if (!res.ok) {
+          if (res.status === 401) {
+            clearSession();
+            app.loggedInUser = null;
+            app.currentRole = null;
+            app.authToken = '';
+            setView('landing');
+            showToast('登录已过期，请重新登录。');
+            throw new Error('未登录');
+          }
           const err = new Error(payload.message || `请求失败(${res.status})`);
           err.status = res.status;
           err.payload = payload;
@@ -5142,16 +5151,29 @@
       }
     }
 
-    async function probeBackendHealth(force = false) {
-      if (app.backendChecked && !force) return app.backendReady;
-      try {
-        await apiRequest("/health", { auth: false, timeoutMs: 2200 });
-        app.backendReady = true;
-      } catch (error) {
-        app.backendReady = false;
+    var _healthCache = { ok: false, ts: 0 };
+    var HEALTH_CACHE_MS = 30000;
+
+    async function probeBackendHealth(force) {
+      force = force || false;
+      if (!force && (Date.now() - _healthCache.ts) < HEALTH_CACHE_MS) {
+        return _healthCache.ok;
       }
-      app.backendChecked = true;
-      return app.backendReady;
+      try {
+        var controller = new AbortController();
+        var timer = setTimeout(function() { controller.abort(); }, 1800);
+        var res = await fetch(API_BASE_URL + '/health', { signal: controller.signal });
+        clearTimeout(timer);
+        _healthCache.ok = res.ok;
+        _healthCache.ts = Date.now();
+        app.backendReady = _healthCache.ok;
+        return _healthCache.ok;
+      } catch (e) {
+        _healthCache.ok = false;
+        _healthCache.ts = Date.now();
+        app.backendReady = false;
+        return false;
+      }
     }
 
     function backendUserToFrontUser(row) {
