@@ -8643,8 +8643,20 @@
             roleSelect.value = app.currentRole;
             updateLoginRoleHint();
           }
-          await new Promise((resolve) => setTimeout(resolve, 60));
-          setView(isUserRole() ? "user" : "dashboard", { panelId: "listPanel" });
+          await new Promise(function(resolve) { setTimeout(resolve, 60); });
+
+          if (isUserRole()) {
+            var boundId = user.boundUserId;
+            if (boundId) {
+              var matched = app.users.find(function(u) { return u.id === boundId; });
+              if (matched) {
+                app.selectedUserId = boundId;
+              }
+            }
+            setView("user");
+          } else {
+            setView("dashboard", { panelId: "listPanel" });
+          }
         } catch (error) {
           showMessage(dom.loginError, error.message || "登录失败，请稍后重试。", "error");
           showMessage(dom.loginSuccess, "", "success");
