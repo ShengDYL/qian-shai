@@ -4920,21 +4920,7 @@
     }
 
     function initUsers() {
-      const seeds = [
-        { id: "U-20481", name: "测试用户001", gender: "女", age: 74, phone: "138-0000-0001", email: "demo001@example.com", staff: "服务人员A", region: "南昌东湖", lastObserve: "2026-04-21 14:36", status: "重点关注", note: "本数据为系统演示数据，不代表真实个体" },
-        { id: "U-30612", name: "测试用户002", gender: "女", age: 70, phone: "138-0000-0002", email: "demo002@example.com", staff: "服务人员A", region: "南昌青山湖", lastObserve: "2026-04-21 10:20", status: "稳定" },
-        { id: "U-41128", name: "示例老人A", gender: "男", age: 77, phone: "138-0000-0003", email: "demo003@example.com", staff: "服务人员B", region: "南昌西湖", lastObserve: "2026-04-20 16:10", status: "轻度关注" },
-        { id: "U-51007", name: "示例老人B", gender: "女", age: 72, phone: "138-0000-0004", email: "demo004@example.com", staff: "服务人员B", region: "南昌红谷滩", lastObserve: "2026-04-20 09:40", status: "轻度关注" },
-        { id: "U-62319", name: "样例对象A", gender: "男", age: 79, phone: "138-0000-0005", email: "demo005@example.com", staff: "服务人员C", region: "南昌东湖", lastObserve: "2026-04-19 17:02", status: "稳定" },
-        { id: "U-74452", name: "样例对象B", gender: "女", age: 69, phone: "138-0000-0006", email: "demo006@example.com", staff: "服务人员C", region: "南昌青云谱", lastObserve: "2026-04-19 14:28", status: "重点关注" }
-      ];
-
-      app.users = seeds.map((seed) => createUser(seed));
-      app.users.forEach((user) => {
-        const assess = computeAssessment(user);
-        user.history = buildHistoryByScore(assess.compositeScore);
-      });
-      app.selectedUserId = app.users[0].id;
+      app.users = [];
     }
 
     function getUserById(id) {
@@ -9124,9 +9110,20 @@
       resolveRouteFromHash();
       applyPptMode();
       syncTopbarOffset();
-      probeBackendHealth().then((ready) => {
+      probeBackendHealth().then(function(ready) {
         if (ready) {
           console.info("local backend connected:", API_BASE_URL);
+        }
+        if (app.authToken) {
+          if (ready) {
+            loadUsersFromBackend({ silent: true }).then(function() {
+              renderConsole();
+              if (isUserRole()) { renderUserPortal(); }
+            });
+          } else {
+            renderConsole();
+            if (isUserRole()) { renderUserPortal(); }
+          }
         }
       });
 
