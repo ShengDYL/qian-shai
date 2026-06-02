@@ -4389,6 +4389,49 @@
       family: { label: "普通用户 / 家属", side: "user" }
     };
 
+    var SESSION_KEY = 'neurotrack_session';
+
+    function saveSession(token, user) {
+      try {
+        var payload = {
+          token: token,
+          user: {
+            id: user.id,
+            account: user.account,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+            region: user.region,
+            staffName: user.staffName || user.staff_name,
+            boundUserId: user.boundUserId || user.bound_user_id
+          },
+          expiresAt: Date.now() + 7 * 24 * 60 * 60 * 1000
+        };
+        window.sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload));
+      } catch (e) {
+        console.warn('session save failed:', e);
+      }
+    }
+
+    function loadSession() {
+      try {
+        var raw = window.sessionStorage.getItem(SESSION_KEY);
+        if (!raw) { return null; }
+        var data = JSON.parse(raw);
+        if (Date.now() > data.expiresAt) {
+          window.sessionStorage.removeItem(SESSION_KEY);
+          return null;
+        }
+        return data;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearSession() {
+      window.sessionStorage.removeItem(SESSION_KEY);
+    }
+
     const app = {
       view: "landing",
       authTab: "login",
@@ -8552,6 +8595,7 @@
             if (isUserRole()) {
               app.selectedUserId = user.boundUserId || app.selectedUserId || app.users[0]?.id || null;
             }
+            saveSession(app.authToken, user);
           } else {
             user = app.accounts.find((a) => (a.account === account || a.email === account) && a.password === password);
             if (!user) {
@@ -8565,6 +8609,7 @@
             if (isUserRole()) {
               app.selectedUserId = user.boundUserId || app.selectedUserId || app.users[0]?.id;
             }
+            saveSession(app.authToken, user);
           }
 
           showMessage(dom.loginError, "", "error");
@@ -9009,6 +9054,7 @@
       bindTrendHover(dom.userPortalTrendCanvas, true);
 
       const doLogout = () => {
+        clearSession();
         app.loggedInUser = null;
         app.currentRole = null;
         app.authToken = "";
@@ -9056,6 +9102,13 @@
     }
 
     function init() {
+      var session = loadSession();
+      if (session) {
+        app.authToken = session.token;
+        app.loggedInUser = session.user;
+        app.currentRole = session.user.role;
+        app.listScope = 'all';
+      }
       initUsers();
       loadAccessibilitySettings();
       loadPptModeSetting();
