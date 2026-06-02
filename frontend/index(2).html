@@ -8996,8 +8996,46 @@
             throw new Error("未读取到有效用户数据");
           }
           mergeImportedUsers(users);
+
+          // Sync to backend if online
+          var backendOnline = await probeBackendHealth();
+          var synced = 0;
+          var failed = 0;
+          if (backendOnline && app.authToken) {
+            for (var i = 0; i < users.length; i++) {
+              var user = users[i];
+              try {
+                await apiRequest("/users", {
+                  method: "POST",
+                  body: {
+                    id: user.id,
+                    name: user.name,
+                    gender: user.gender,
+                    age: user.age,
+                    phone: user.phone || '',
+                    email: user.email || '',
+                    staff: user.staff || '未分配',
+                    region: user.region || '南昌东湖',
+                    status: user.status || '轻度关注'
+                  },
+                  timeoutMs: 3000
+                });
+                synced++;
+              } catch (e) {
+                failed++;
+              }
+            }
+            await loadUsersFromBackend({ silent: true });
+          }
+
           renderConsole();
-          showToast(`导入成功：${users.length} 条档案`);
+          if (backendOnline && app.authToken) {
+            var msg = '导入完成：' + synced + ' 条已同步';
+            if (failed) { msg += '，' + failed + ' 条失败'; }
+            showToast(msg);
+          } else {
+            showToast('导入成功：' + users.length + ' 条（离线模式，未同步）');
+          }
         } catch (error) {
           console.error(error);
           showToast("导入失败，请检查 JSON / CSV 格式。" );
