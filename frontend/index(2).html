@@ -4537,43 +4537,11 @@
     }
 
     function saveAccountsToStorage() {
-      try {
-        const payload = app.accounts.map((a) => ({
-          account: a.account,
-          name: a.name,
-          password: a.password,
-          email: a.email || "",
-          role: a.role || "org_admin",
-          boundUserId: a.boundUserId || "",
-          staffName: a.staffName || a.name || "",
-          region: a.region || "南昌东湖"
-        }));
-        window.localStorage.setItem(STORAGE_KEYS.accounts, JSON.stringify(payload));
-      } catch (error) {
-        console.warn("账号数据本地保存失败：", error);
-      }
+      // removed: localStorage account storage is no longer used
     }
 
     function loadAccountsFromStorage() {
-      try {
-        const raw = window.localStorage.getItem(STORAGE_KEYS.accounts);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) return;
-        const merged = [...app.accounts];
-        parsed.forEach((row) => {
-          const normalized = normalizeAccountEntry(row);
-          if (!normalized) return;
-          const exists = merged.some((a) =>
-            a.account === normalized.account ||
-            (normalized.email && a.email && a.email.toLowerCase() === normalized.email.toLowerCase())
-          );
-          if (!exists) merged.push(normalized);
-        });
-        app.accounts = merged;
-      } catch (error) {
-        console.warn("账号数据本地读取失败：", error);
-      }
+      // removed: localStorage account storage is no longer used
     }
 
     function saveAccessibilitySettings() {
@@ -8698,21 +8666,11 @@
               },
               timeoutMs: 4200
             });
+            showMessage(err, "", "error");
+            setRegisterStep(3);
+          } else {
+            showMessage(err, "后端服务未启动，无法注册。请先启动后端。", "error");
           }
-
-          app.accounts.push({
-            account,
-            name,
-            password: pwd,
-            email,
-            role,
-            boundUserId: role === "family" ? (app.users[0]?.id || "") : "",
-            staffName: name,
-            region: "南昌示例区"
-          });
-          saveAccountsToStorage();
-          showMessage(err, "", "error");
-          setRegisterStep(3);
         } catch (error) {
           showMessage(err, error.message || "注册失败，请稍后重试。", "error");
         }
@@ -9099,10 +9057,8 @@
 
     function init() {
       initUsers();
-      loadAccountsFromStorage();
       loadAccessibilitySettings();
       loadPptModeSetting();
-      saveAccountsToStorage();
       initRawLogs();
       resolveLandingAssets();
       bindEvents();
