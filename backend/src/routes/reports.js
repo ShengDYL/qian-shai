@@ -1,9 +1,37 @@
-﻿const express = require("express");
+const express = require("express");
+const fs = require("fs");
+const path = require("path");
 const { authRequired, roleAllowed } = require("../middleware/auth");
 const { asyncHandler } = require("../utils/asyncHandler");
 const { all, get, run } = require("../db/database");
+const { env } = require("../config/env");
 
 const router = express.Router();
+
+function writeDemoReportFile(user, format) {
+  const stamp = Date.now();
+  const fileName = `report_${user.id}_${stamp}.txt`;
+  const filePath = path.join(env.reportDir, fileName);
+  const fileUrl = `/reports/${fileName}`;
+  const content = [
+    "NeuroTrack 脑健康状态参考报告（演示归档文件）",
+    "",
+    `用户编号：${user.id}`,
+    `姓名：${user.name}`,
+    `年龄：${user.age || "-"}`,
+    `服务人员：${user.staff || "-"}`,
+    `当前状态：${user.status || "-"}`,
+    `综合评分：${user.composite_score || "-"}`,
+    `请求格式：${format}`,
+    "",
+    "说明：当前交付版为本地运行脱敏演示系统。前端负责生成 PDF/Word 演示文件，后端保留可访问的归档记录，确保报告链接可跳转。",
+    "边界：本结果仅用于脑健康状态参考与日常观察，不作为医学诊断依据。"
+  ].join("\n");
+
+  fs.mkdirSync(env.reportDir, { recursive: true });
+  fs.writeFileSync(filePath, content, "utf8");
+  return fileUrl;
+}
 
 router.get(
   "/",
@@ -39,7 +67,7 @@ router.post(
     if (!user) return res.status(404).json({ message: "用户不存在" });
 
     const fmt = String(format).toLowerCase();
-    const fileUrl = `/reports/report_${userId}_${Date.now()}.${fmt}`;
+    const fileUrl = writeDemoReportFile(user, fmt);
 
     run(
       "INSERT INTO reports (user_id, format, title, file_url, status, created_at) VALUES (?, ?, ?, ?, 'completed', datetime('now'))",

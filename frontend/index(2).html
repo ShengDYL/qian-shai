@@ -8,34 +8,43 @@
     :root {
       --font-family: "Inter", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Source Han Sans CN", sans-serif;
 
-      --bg-page: #f2f6fc;
-      --bg-grad-a: #e9f2ff;
-      --bg-grad-b: #fff7ef;
-      --surface: rgba(255, 255, 255, 0.92);
-      --surface-strong: #ffffff;
-      --surface-soft: #f8fbff;
+      /* === 大学官网蓝白配色 === */
+      --uni-blue-dark: #1a3c6e;
+      --uni-blue: #1e5ab5;
+      --uni-blue-mid: #2670d4;
+      --uni-blue-light: #4a90e2;
+      --uni-blue-pale: #e8f1fb;
+      --uni-gold: #c7a34f;
+      --uni-gold-light: #f5ecd7;
 
-      --text-primary: #1e2d40;
-      --text-secondary: #48607b;
-      --text-muted: #6b819a;
+      --bg-page: #f5f7fa;
+      --bg-grad-a: #e8f1fb;
+      --bg-grad-b: #f0f4f9;
+      --surface: rgba(255, 255, 255, 0.95);
+      --surface-strong: #ffffff;
+      --surface-soft: #f8fafd;
+
+      --text-primary: #1a2332;
+      --text-secondary: #3d5470;
+      --text-muted: #6f8299;
       --text-inverse: #ffffff;
 
-      --accent-blue: #2f6fe4;
-      --accent-blue-2: #4a84ee;
-      --accent-blue-soft: #e9f2ff;
+      --accent-blue: var(--uni-blue-mid);
+      --accent-blue-2: var(--uni-blue-light);
+      --accent-blue-soft: var(--uni-blue-pale);
       --accent-green: #1f9d6b;
       --accent-green-soft: #e7f8f1;
       --accent-orange: #f09a4d;
       --accent-orange-soft: #fff3e8;
       --accent-red-soft: #ffefef;
 
-      --border: #d7e4f4;
-      --border-strong: #c8daee;
+      --border: #dce4ef;
+      --border-strong: #ccd6e3;
 
-      --shadow-sm: 0 8px 20px rgba(20, 41, 80, 0.06);
-      --shadow-md: 0 14px 34px rgba(22, 46, 88, 0.11);
+      --shadow-sm: 0 2px 12px rgba(20, 41, 80, 0.06);
+      --shadow-md: 0 8px 28px rgba(22, 46, 88, 0.1);
 
-      --radius-card: 12px;
+      --radius-card: 8px;
       --radius-pill: 999px;
 
       --fs-12: 12px;
@@ -284,36 +293,40 @@
     }
 
     .ghost-btn {
-      padding: 8px 13px;
+      padding: 9px 18px;
       border: 1px solid var(--border-strong);
-      border-radius: 10px;
+      border-radius: 4px;
       background: #fff;
       color: var(--text-secondary);
-      font-size: var(--fs-13);
+      font-size: var(--fs-14);
+      font-weight: 500;
     }
 
     .ghost-btn:hover {
-      background: #f6faff;
-      color: var(--text-primary);
+      background: #f0f5fb;
+      color: var(--uni-blue);
+      border-color: var(--uni-blue-pale);
     }
 
     .primary-btn {
-      padding: 9px 14px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent-blue-2), var(--accent-blue));
+      padding: 10px 22px;
+      border-radius: 4px;
+      background: var(--uni-blue);
       color: var(--text-inverse);
-      font-size: var(--fs-13);
+      font-size: var(--fs-14);
       font-weight: 600;
-      box-shadow: 0 8px 18px rgba(47, 111, 228, 0.28);
+      box-shadow: 0 4px 14px rgba(30, 90, 181, 0.25);
+      letter-spacing: 0.3px;
     }
 
     .primary-btn:hover {
+      background: var(--uni-blue-mid);
       transform: translateY(-1px);
-      box-shadow: 0 10px 22px rgba(47, 111, 228, 0.34);
+      box-shadow: 0 8px 22px rgba(30, 90, 181, 0.35);
     }
 
     .primary-btn:disabled {
-      opacity: 0.45;
+      opacity: 0.4;
       cursor: not-allowed;
       transform: none;
       box-shadow: none;
@@ -364,136 +377,216 @@
       color: var(--text-primary);
     }
 
+    /* === 大学官网风格顶部导航 === */
     .landing-topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(10px);
-      background: rgba(246, 250, 255, 0.88);
-      border-bottom: 1px solid rgba(204, 220, 240, 0.8);
+      background: linear-gradient(180deg, #fff 0%, #fefefe 100%);
+      border-bottom: 3px solid var(--uni-blue);
+      box-shadow: 0 2px 16px rgba(26, 60, 110, 0.08);
     }
 
     .landing-topbar-inner {
-      max-width: 1220px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 14px var(--space-3);
+      padding: 0 var(--space-3);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      height: 64px;
     }
 
     .landing-brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       font-weight: 700;
-      color: #254f97;
-      font-size: var(--fs-16);
-      letter-spacing: 0.2px;
+      color: var(--uni-blue-dark);
+      font-size: var(--fs-18);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
     }
 
     .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, #5e91ef, #2f6fe4);
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--uni-blue-dark), var(--uni-blue));
       color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: var(--fs-13);
+      font-size: var(--fs-15);
       font-weight: 800;
-      box-shadow: 0 6px 14px rgba(47, 111, 228, 0.3);
+      letter-spacing: 0;
+      box-shadow: 0 4px 12px rgba(26, 60, 110, 0.25);
     }
 
     .landing-nav {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+      gap: 2px;
+      flex-wrap: nowrap;
     }
 
     .landing-nav-btn {
       background: transparent;
-      border: 1px solid transparent;
-      padding: 8px 11px;
-      border-radius: 9px;
-      color: var(--text-secondary);
-      font-size: var(--fs-13);
-      font-weight: 600;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      color: #3d5470;
+      font-size: var(--fs-14);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      position: relative;
+      white-space: nowrap;
     }
 
     .landing-nav-btn:hover {
-      background: #eef5ff;
-      color: var(--text-primary);
-      border-color: #d2e2f8;
+      background: #f0f5fb;
+      color: var(--uni-blue);
+    }
+
+    .landing-nav-btn::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--uni-blue);
+      transition: width 0.25s ease;
+    }
+
+    .landing-nav-btn:hover::after {
+      width: calc(100% - 28px);
     }
 
     .landing-main {
-      max-width: 1220px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 26px var(--space-3) 38px;
-      display: grid;
-      gap: 18px;
+      padding: 0 var(--space-3) 48px;
     }
 
+    /* === 大学官网风格 Hero Banner === */
     .hero-banner {
-      min-height: 420px;
+      min-height: 460px;
       margin-left: calc(50% - 50vw);
       margin-right: calc(50% - 50vw);
-      border-top: 1px solid rgba(205, 220, 239, 0.78);
-      border-bottom: 1px solid rgba(205, 220, 239, 0.78);
       background:
-        radial-gradient(circle at 84% 18%, rgba(255, 243, 229, 0.9) 0, transparent 40%),
-        radial-gradient(circle at 12% 90%, rgba(230, 240, 255, 0.9) 0, transparent 48%),
-        linear-gradient(145deg, rgba(245, 250, 255, 0.96), rgba(255, 252, 248, 0.95));
-      box-shadow: none;
-      padding: 48px max(var(--space-3), calc((100vw - 1220px) / 2 + 24px));
+        linear-gradient(170deg, #0d2b55 0%, #153e78 30%, #1a4d8f 60%, #1e5dad 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 56px max(var(--space-3), calc((100vw - 1260px) / 2 + 24px));
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 20px;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 40px;
       align-items: center;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 85% 20%, rgba(255,255,255,0.04) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--uni-gold), #d4b36a, var(--uni-gold), #c9a555);
     }
 
     .hero-title {
       margin: 0;
-      font-size: clamp(32px, 5vw, 48px);
-      line-height: 1.1;
-      letter-spacing: 0.3px;
+      font-size: clamp(30px, 4.5vw, 48px);
+      line-height: 1.25;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
 
     .hero-subtitle {
-      margin: 16px 0 0;
-      max-width: 520px;
-      color: var(--text-secondary);
+      margin: 20px 0 0;
+      max-width: 540px;
+      color: rgba(255,255,255,0.85);
       font-size: var(--fs-16);
-      line-height: 1.7;
+      line-height: 1.75;
+      position: relative;
+      z-index: 1;
+      font-weight: 400;
     }
 
     .hero-actions {
-      margin-top: 22px;
+      margin-top: 28px;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-actions .primary-btn {
+      background: #fff;
+      color: var(--uni-blue-dark);
+      font-weight: 700;
+      padding: 12px 28px;
+      font-size: var(--fs-15);
+      border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+
+    .hero-actions .primary-btn:hover {
+      background: #f0f4fa;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    .hero-actions .ghost-btn {
+      border: 1.5px solid rgba(255,255,255,0.6);
+      color: #fff;
+      font-weight: 600;
+      padding: 12px 24px;
+      font-size: var(--fs-15);
+      border-radius: 4px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-actions .ghost-btn:hover {
+      background: rgba(255,255,255,0.16);
+      border-color: rgba(255,255,255,0.9);
     }
 
     .hero-note {
-      margin-top: 14px;
-      color: var(--text-muted);
+      margin-top: 16px;
+      color: rgba(255,255,255,0.6);
       font-size: var(--fs-12);
+      position: relative;
+      z-index: 1;
     }
 
     .hero-right {
       position: relative;
-      min-height: 328px;
-      border-radius: 16px;
-      border: 1px solid #dce8f8;
+      z-index: 1;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
       overflow: hidden;
-      background: #f4f9ff;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.2);
     }
 
     .hero-slide {
@@ -514,62 +607,93 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: saturate(1.05) contrast(1.02);
     }
 
     .hero-slide::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(25deg, rgba(22, 47, 88, 0.54), rgba(22, 47, 88, 0.16) 48%, rgba(14, 34, 66, 0.06));
+      background: linear-gradient(0deg, rgba(13, 43, 85, 0.7) 0%, rgba(13, 43, 85, 0.1) 50%, rgba(13, 43, 85, 0.02) 100%);
     }
 
     .hero-slide-caption {
       position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 14px;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
       z-index: 2;
       color: #fff;
       font-size: var(--fs-13);
       line-height: 1.5;
-      text-shadow: 0 2px 8px rgba(10, 28, 56, 0.45);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
     }
 
     .hero-slide-caption strong {
       display: block;
-      font-size: var(--fs-16);
-      margin-bottom: 2px;
-      letter-spacing: 0.2px;
+      font-size: var(--fs-18);
+      margin-bottom: 4px;
+      letter-spacing: 0.4px;
     }
 
     .hero-dots {
       position: absolute;
-      right: 14px;
-      bottom: 14px;
+      right: 16px;
+      bottom: 16px;
       z-index: 3;
       display: inline-flex;
-      gap: 6px;
+      gap: 8px;
     }
 
     .hero-dot {
-      width: 8px;
-      height: 8px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      background: rgba(255, 255, 255, 0.34);
+      border: 2px solid rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.2);
+      cursor: pointer;
     }
 
     .hero-dot.active {
       background: #fff;
+      border-color: #fff;
     }
 
+    /* === 大学官网风格内容区块 === */
     .landing-section {
-      padding: 20px;
-      border-radius: 14px;
-      border: 1px solid rgba(210, 223, 241, 0.9);
-      background: rgba(255, 255, 255, 0.88);
+      padding: 36px 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
       box-shadow: var(--shadow-sm);
+      margin-top: 28px;
+    }
+
+    .section-title {
+      font-size: var(--fs-22);
+      font-weight: 700;
+      color: var(--uni-blue-dark);
+      margin: 0 0 8px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #eef3f9;
+      position: relative;
+      letter-spacing: 0.5px;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 60px;
+      height: 2px;
+      background: var(--uni-blue);
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: var(--fs-14);
+      margin: 10px 0 20px;
+      line-height: 1.6;
     }
 
     .capability-grid,
@@ -581,52 +705,59 @@
     }
 
     .landing-card {
-      border-radius: 12px;
-      border: 1px solid #dce8f8;
-      background: linear-gradient(155deg, #ffffff, #f8fbff);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
       display: grid;
       gap: 0;
       min-height: 220px;
       overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .landing-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(22, 46, 88, 0.12);
     }
 
     .landing-card h3 {
       margin: 0;
       font-size: var(--fs-16);
-      letter-spacing: 0.2px;
+      letter-spacing: 0.3px;
+      color: var(--uni-blue-dark);
     }
 
     .landing-card p {
       margin: 0;
       color: var(--text-secondary);
       font-size: var(--fs-13);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .landing-card-media {
       width: 100%;
-      height: 146px;
+      height: 160px;
       object-fit: cover;
       display: block;
-      border-bottom: 1px solid #dce8f8;
-      background: linear-gradient(145deg, #d9e8ff, #edf5ff);
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #e8f1fb, #dce8f5);
     }
 
     .landing-card-body {
-      padding: 12px 14px 14px;
+      padding: 16px 18px 18px;
       display: grid;
-      gap: 8px;
+      gap: 10px;
     }
 
     .capability-card,
     .advantage-card {
       box-shadow: var(--shadow-sm);
-      transition: transform var(--motion-fast), box-shadow var(--motion-fast);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .capability-card:hover,
     .advantage-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       box-shadow: var(--shadow-md);
     }
 
@@ -1008,49 +1139,142 @@
       color: var(--text-muted);
     }
 
+    /* === 大学官网风格页脚 === */
     .landing-footer {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 var(--space-3) 24px;
+      background: var(--uni-blue-dark);
+      padding: 40px var(--space-4) 28px;
+      margin: 60px 0 0;
+      color: rgba(255,255,255,0.75);
+      font-size: var(--fs-13);
     }
 
     .landing-footer-inner {
-      border-radius: 12px;
-      border: 1px solid #d9e6f7;
-      background: rgba(255, 255, 255, 0.85);
-      padding: 14px 16px;
-      color: var(--text-muted);
-      font-size: var(--fs-12);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      max-width: 1260px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      background: transparent;
+      border-radius: 0;
+      border: none;
     }
 
+    .footer-col h4 {
+      color: #fff;
+      font-size: var(--fs-15);
+      margin: 0 0 12px;
+      font-weight: 600;
+    }
+
+    .footer-col p, .footer-col a {
+      color: rgba(255,255,255,0.65);
+      font-size: var(--fs-13);
+      line-height: 1.8;
+      text-decoration: none;
+      display: block;
+    }
+
+    .footer-col a:hover { color: #fff; }
+
     .footer-signs {
-      display: inline-flex;
-      align-items: center;
+      display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 12px;
+      margin-top: 12px;
     }
 
     .badge-lite {
       display: inline-flex;
-      border-radius: 999px;
-      border: 1px solid #d5e5f8;
-      background: #f4f9ff;
-      padding: 4px 9px;
+      padding: 5px 14px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.8);
       font-size: var(--fs-12);
-      color: #4a6383;
+      border: 1px solid rgba(255,255,255,0.15);
     }
 
     .landing-tail-note {
-      margin: 10px 4px 0;
-      color: var(--text-muted);
+      max-width: 1260px;
+      margin: 20px auto 0;
+      color: rgba(255,255,255,0.45);
       font-size: var(--fs-12);
       line-height: 1.65;
-      text-align: left;
+      text-align: center;
+    }
+
+    /* === 右侧快速导航浮窗（大学官网风格） === */
+    .quick-nav {
+      position: fixed;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 30;
+      display: grid;
+      gap: 2px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 24px rgba(20, 41, 80, 0.1);
+      padding: 4px;
+      min-width: 52px;
+    }
+
+    .quick-nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 6px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: var(--fs-12);
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .quick-nav-btn:hover {
+      background: var(--uni-blue-pale);
+      color: var(--uni-blue);
+    }
+
+    .quick-nav-btn .qn-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cdd8e6;
+      flex-shrink: 0;
+    }
+
+    .quick-nav-btn:hover .qn-dot {
+      background: var(--uni-blue);
+    }
+
+    .quick-nav-btn .qn-label {
+      display: none;
+      position: absolute;
+      right: 110%;
+      background: var(--uni-blue-dark);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: var(--fs-12);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .quick-nav-btn:hover .qn-label {
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .quick-nav { display: none; }
     }
 
     .auth-page {
@@ -1247,10 +1471,9 @@
       left: 0;
       right: 0;
       z-index: 40;
-      backdrop-filter: blur(10px);
-      background: rgba(246, 250, 255, 0.87);
-      border-bottom: 1px solid rgba(204, 220, 240, 0.8);
-      box-shadow: 0 5px 12px rgba(20, 40, 80, 0.05);
+      background: #fff;
+      border-bottom: 2px solid var(--uni-blue);
+      box-shadow: 0 2px 12px rgba(20, 40, 80, 0.06);
     }
 
     .console-topbar-inner {
@@ -1347,53 +1570,60 @@
     .sidebar {
       position: sticky;
       top: calc(var(--active-topbar-h) + 6px);
-      padding: 14px;
+      padding: 0;
       display: grid;
-      gap: 12px;
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.95), rgba(247, 251, 255, 0.92));
+      gap: 0;
+      background: #fff;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      overflow: hidden;
     }
 
     .sidebar-brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed #d8e5f7;
+      padding: 16px;
+      background: var(--uni-blue-dark);
+      color: #fff;
     }
 
     .sidebar-brand p {
       margin: 0;
       font-size: var(--fs-14);
       font-weight: 600;
-      color: var(--text-secondary);
+      color: #fff;
     }
 
     .sidebar-nav {
       display: grid;
-      gap: 6px;
+      gap: 0;
+      padding: 8px;
     }
 
     .sidebar-link {
       text-align: left;
-      border: 1px solid transparent;
-      border-radius: 10px;
+      border: none;
+      border-radius: 4px;
       background: transparent;
       color: var(--text-secondary);
       font-size: var(--fs-14);
-      font-weight: 600;
-      padding: 10px 12px;
+      font-weight: 500;
+      padding: 12px 14px;
+      border-left: 3px solid transparent;
     }
 
     .sidebar-link:hover {
-      background: #f2f8ff;
-      color: var(--text-primary);
+      background: #f5f8fc;
+      color: var(--uni-blue);
+      border-left-color: #cdd8e6;
     }
 
     .sidebar-link.active {
-      background: #eaf2ff;
-      color: #214fa8;
-      border-color: #ccdef8;
-      box-shadow: inset 0 0 0 1px rgba(47, 111, 228, 0.08);
+      background: var(--uni-blue-pale);
+      color: var(--uni-blue);
+      border-left-color: var(--uni-blue);
+      font-weight: 600;
     }
 
     .sidebar-note {
@@ -3204,6 +3434,662 @@
         font-size: 26px;
       }
     }
+
+    /* === 2026 public-service redesign layer === */
+    :root {
+      --civic-ink: #17231f;
+      --civic-deep: #123d3a;
+      --civic: #16756c;
+      --civic-soft: #e7f4f1;
+      --civic-mist: #f3f8f6;
+      --civic-line: #d8e7e3;
+      --civic-warm: #b9853f;
+      --civic-warm-soft: #fbf1e3;
+      --civic-blue: #2f638f;
+      --civic-danger: #b84646;
+      --civic-page: #f7f9f8;
+      --surface: rgba(255, 255, 255, 0.98);
+      --surface-soft: #f6faf9;
+      --text-primary: var(--civic-ink);
+      --text-secondary: #344f49;
+      --text-muted: #637a74;
+      --border: var(--civic-line);
+      --border-strong: #b8d1cb;
+      --accent-blue: var(--civic);
+      --accent-blue-2: #2d8f83;
+      --accent-blue-soft: var(--civic-soft);
+      --shadow-sm: 0 1px 2px rgba(18, 61, 58, 0.06);
+      --shadow-md: 0 12px 30px rgba(18, 61, 58, 0.1);
+      --radius-card: 10px;
+      --active-topbar-h: 86px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        linear-gradient(180deg, #fbfcfb 0%, var(--civic-page) 54%, #eef5f2 100%);
+      color: var(--text-primary);
+    }
+
+    a {
+      color: var(--civic);
+    }
+
+    .primary-btn,
+    .ghost-btn,
+    .landing-nav-btn,
+    .sidebar-link,
+    .scope-btn,
+    .view-toggle button {
+      min-height: 38px;
+    }
+
+    .capture-toolbar {
+      display: none;
+    }
+
+    .primary-btn {
+      background: var(--civic);
+      color: #fff;
+      border: 1px solid var(--civic);
+      border-radius: 9px;
+      box-shadow: none;
+    }
+
+    .primary-btn:hover {
+      background: #0f625b;
+      border-color: #0f625b;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 16px rgba(18, 61, 58, 0.12);
+    }
+
+    .ghost-btn {
+      border: 1px solid var(--border-strong);
+      color: var(--civic-deep);
+      background: #fff;
+      border-radius: 9px;
+      box-shadow: none;
+    }
+
+    .ghost-btn:hover {
+      color: #0f625b;
+      border-color: #88b8af;
+      background: var(--civic-mist);
+      transform: translateY(-1px);
+    }
+
+    button:disabled,
+    .primary-btn:disabled,
+    .ghost-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .card,
+    .landing-card,
+    .dashboard-overview,
+    .dashboard-card,
+    .stat-card,
+    .user-card,
+    .modal,
+    .sidebar,
+    .auth-card,
+    .user-hero,
+    .reports-card,
+    .history-card {
+      border-color: var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card:hover,
+    .landing-card:hover,
+    .user-card:hover {
+      transform: none;
+      box-shadow: var(--shadow-md);
+    }
+
+    .landing-topbar {
+      border-bottom: 1px solid rgba(216, 231, 227, 0.9);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(18, 61, 58, 0.04);
+    }
+
+    .landing-topbar-inner {
+      max-width: 1180px;
+      height: 72px;
+      padding: 0 24px;
+    }
+
+    .landing-brand {
+      color: var(--civic-deep);
+      letter-spacing: 0;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--civic-deep), var(--civic));
+      box-shadow: none;
+    }
+
+    .landing-nav {
+      gap: 8px;
+    }
+
+    .landing-nav-btn {
+      padding: 8px 10px;
+      border-radius: 9px;
+      color: var(--text-secondary);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .landing-nav-btn:hover {
+      color: var(--civic);
+      background: var(--civic-soft);
+    }
+
+    .landing-nav-btn::after {
+      display: none;
+    }
+
+    .landing-main {
+      max-width: 1180px;
+      padding: 0 24px 56px;
+    }
+
+    .hero-banner {
+      min-height: auto;
+      margin: 28px 0 0;
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background:
+        linear-gradient(110deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.91) 47%, rgba(235,247,244,0.62) 100%),
+        url("/assets/images/service-hero-community.png") right center / cover no-repeat;
+      grid-template-columns: minmax(0, 0.92fr) minmax(320px, 0.78fr);
+      gap: 28px;
+      box-shadow: 0 24px 60px rgba(18, 61, 58, 0.11);
+    }
+
+    .hero-banner::before,
+    .hero-banner::after {
+      display: none;
+    }
+
+    .hero-title {
+      max-width: 680px;
+      font-size: clamp(34px, 4.6vw, 58px);
+      line-height: 1.08;
+      letter-spacing: 0;
+      color: var(--civic-deep);
+      text-shadow: none;
+      text-wrap: balance;
+    }
+
+    .hero-subtitle {
+      max-width: 630px;
+      color: var(--text-secondary);
+      font-size: var(--fs-16);
+      line-height: 1.8;
+      text-shadow: none;
+    }
+
+    .hero-note {
+      color: var(--text-muted);
+    }
+
+    .hero-actions .primary-btn,
+    .hero-actions .ghost-btn {
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: var(--fs-14);
+      box-shadow: none;
+    }
+
+    .hero-actions .primary-btn {
+      background: var(--civic);
+      color: #fff;
+      border-color: var(--civic);
+    }
+
+    .hero-actions .ghost-btn {
+      background: #fff;
+      color: var(--civic-deep);
+      border-color: var(--border-strong);
+    }
+
+    .hero-right {
+      position: relative;
+      min-height: 360px;
+      aspect-ratio: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.72);
+      background: url("/assets/images/service-hero-community.png") center / cover no-repeat;
+      box-shadow: none;
+    }
+
+    .hero-right::after {
+      content: "";
+      position: absolute;
+      inset: auto 18px 18px 18px;
+      height: 92px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(216, 231, 227, 0.88);
+    }
+
+    .hero-slide,
+    .hero-dots {
+      display: none;
+    }
+
+    .hero-stat-strip,
+    .service-entry-grid,
+    .workflow-strip {
+      display: grid;
+      gap: 10px;
+    }
+
+    .hero-stat-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 22px;
+      max-width: 620px;
+    }
+
+    .hero-stat {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 12px;
+    }
+
+    .hero-stat strong {
+      display: block;
+      color: var(--civic-deep);
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .hero-stat span {
+      display: block;
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: var(--fs-12);
+      line-height: 1.45;
+    }
+
+    .landing-section {
+      margin-top: 24px;
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-title {
+      padding: 0;
+      border-bottom: 0;
+      color: var(--civic-deep);
+      font-size: 25px;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .section-title::after {
+      display: none;
+    }
+
+    .section-desc {
+      max-width: 720px;
+      margin: 8px 0 20px;
+      color: var(--text-secondary);
+      font-size: var(--fs-15);
+      line-height: 1.75;
+    }
+
+    .service-entry-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .service-entry,
+    .workflow-step,
+    .trust-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      padding: 18px;
+    }
+
+    .service-entry strong,
+    .workflow-step strong,
+    .trust-item strong {
+      display: block;
+      color: var(--civic-deep);
+      font-size: var(--fs-16);
+      margin-bottom: 8px;
+    }
+
+    .service-entry p,
+    .workflow-step p,
+    .trust-item p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: var(--fs-14);
+      line-height: 1.7;
+    }
+
+    .workflow-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .workflow-visual {
+      min-height: 320px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: url("/assets/images/workflow-service-visual.png") center / cover no-repeat;
+    }
+
+    .workflow-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .scene-layout {
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .scene-main,
+    .scene-card {
+      border-color: var(--border);
+      border-radius: 12px;
+      box-shadow: none;
+    }
+
+    .scene-main {
+      min-height: 360px;
+      background: url("/assets/images/family-report-review.png") center / cover no-repeat;
+    }
+
+    .scene-side {
+      grid-template-columns: 1fr;
+    }
+
+    .capability-grid,
+    .advantage-grid,
+    .achievement-grid,
+    .partner-grid,
+    .media-layout,
+    .quick-nav {
+      display: none;
+    }
+
+    #capabilitySection,
+    #advantageSection,
+    #achievementSection,
+    #mediaSection,
+    #partnerSection {
+      display: none;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .coverage-layout {
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      gap: 18px;
+    }
+
+    .coverage-map-card,
+    .coverage-side,
+    .achievement-card,
+    .partner-group,
+    .media-feature,
+    .media-group {
+      border-color: var(--border);
+      border-radius: 12px;
+      box-shadow: none;
+    }
+
+    .landing-footer {
+      margin-top: 44px;
+      background: var(--civic-deep);
+      color: rgba(255,255,255,0.76);
+    }
+
+    .landing-footer-inner {
+      max-width: 1180px;
+    }
+
+    .console-topbar {
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      box-shadow: none;
+    }
+
+    .console-topbar-inner {
+      max-width: 1500px;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .console-title {
+      color: var(--civic-deep);
+      letter-spacing: 0;
+    }
+
+    .console-right {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 8px;
+      align-items: center;
+    }
+
+    .console-actions-group {
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      box-shadow: none;
+    }
+
+    .console-actions-group .ghost-btn,
+    .console-actions-group .primary-btn {
+      padding: 8px 10px;
+      font-size: var(--fs-12);
+      white-space: nowrap;
+    }
+
+    .console-shell {
+      max-width: 1500px;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .sidebar {
+      overflow: visible;
+      background: #fff;
+    }
+
+    .sidebar-brand {
+      border-radius: 10px 10px 0 0;
+      background: var(--civic-deep);
+    }
+
+    .sidebar-link {
+      border-left: 0;
+      border-radius: 8px;
+      padding: 11px 12px;
+    }
+
+    .sidebar-link:hover,
+    .sidebar-link.active {
+      border-left-color: transparent;
+      background: var(--civic-soft);
+      color: var(--civic-deep);
+    }
+
+    .dashboard-overview,
+    .dashboard-card,
+    .stat-card,
+    .user-card,
+    .user-table-wrap,
+    .bulk-action-bar,
+    .empty-state {
+      border-color: var(--border);
+      background: #fff;
+    }
+
+    .stat-card strong,
+    .coverage-kpi-item strong,
+    .achievement-card strong {
+      color: var(--civic);
+    }
+
+    .list-toolbar {
+      grid-template-columns: minmax(220px, 1.2fr) minmax(160px, 0.7fr) auto auto auto;
+      border-color: var(--border);
+    }
+
+    .user-card-grid {
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    }
+
+    th {
+      background: var(--civic-mist);
+      color: var(--text-secondary);
+    }
+
+    .modal-overlay {
+      backdrop-filter: blur(6px);
+    }
+
+    .modal {
+      max-height: min(760px, calc(100vh - 32px));
+      overflow: auto;
+    }
+
+    .user-portal-page {
+      background:
+        linear-gradient(180deg, rgba(247,249,248,0.96), rgba(235,245,242,0.96)),
+        url("/assets/images/family-report-review.png") center / cover fixed no-repeat;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 1220px) {
+      .landing-topbar-inner {
+        height: auto;
+        min-height: 72px;
+      }
+
+      .hero-banner,
+      .workflow-layout,
+      .coverage-layout,
+      .scene-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-right {
+        min-height: 300px;
+      }
+
+      .service-entry-grid,
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .console-right {
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 900px) {
+      :root {
+        --active-topbar-h: 158px;
+      }
+
+      .landing-topbar-inner,
+      .console-topbar-inner {
+        align-items: stretch;
+      }
+
+      .landing-nav {
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
+
+      .landing-main {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .hero-banner,
+      .landing-section {
+        padding: 20px;
+      }
+
+      .hero-stat-strip,
+      .workflow-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-title {
+        font-size: 34px;
+      }
+
+      .landing-nav .landing-nav-btn:nth-child(n+4) {
+        display: none;
+      }
+
+      .landing-nav {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+
+      .landing-nav > .ghost-btn,
+      .landing-nav > .primary-btn {
+        display: none;
+      }
+
+      .console-actions-group {
+        align-items: stretch;
+      }
+
+      .console-actions-group .ghost-btn,
+      .console-actions-group .primary-btn {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3212,14 +4098,11 @@
       <div class="landing-topbar-inner">
         <div class="landing-brand"><span class="brand-mark">NT</span>NeuroTrack 状态管理平台</div>
         <nav class="landing-nav">
-          <button class="landing-nav-btn" data-scroll="landingHero" type="button">产品介绍</button>
-          <button class="landing-nav-btn" data-scroll="capabilitySection" type="button">核心能力</button>
-          <button class="landing-nav-btn" data-scroll="advantageSection" type="button">产品优势</button>
-          <button class="landing-nav-btn" data-scroll="sceneSection" type="button">服务场景</button>
+          <button class="landing-nav-btn" data-scroll="landingHero" type="button">服务首页</button>
+          <button class="landing-nav-btn" data-scroll="serviceFlowSection" type="button">服务流程</button>
+          <button class="landing-nav-btn" data-scroll="roleSection" type="button">角色入口</button>
           <button class="landing-nav-btn" data-scroll="coverageSection" type="button">落地覆盖</button>
-          <button class="landing-nav-btn" data-scroll="achievementSection" type="button">成果展示</button>
-          <button class="landing-nav-btn" data-scroll="mediaSection" type="button">新闻报道</button>
-          <button class="landing-nav-btn" data-scroll="partnerSection" type="button">合作伙伴</button>
+          <button class="landing-nav-btn" data-scroll="trustSection" type="button">隐私与说明</button>
           <button class="ghost-btn" id="landingUserPortalBtn" type="button">用户/家属入口</button>
           <button class="primary-btn" id="landingLoginBtn" type="button">立即登录</button>
         </nav>
@@ -3229,12 +4112,18 @@
     <main class="landing-main">
       <section class="hero-banner" id="landingHero">
         <div>
-          <h1 class="hero-title">面向长期观察的脑健康状态管理平台</h1>
-          <p class="hero-subtitle">将自然行为视觉分析、多模态质量评估与长期趋势洞察整合为可落地的服务流程，帮助健康服务团队高效管理用户档案、解释结果依据并输出持续观察建议。</p>
+          <h1 class="hero-title">社区脑健康状态评估与长期跟踪服务平台</h1>
+          <p class="hero-subtitle">把认知评估、日常观察、风险提示、趋势追踪和报告查看整合进一套本地可运行的公共服务流程。机构人员能高效管理档案，家属能清楚理解状态变化，演示方能完整展示从采集到报告的闭环。</p>
           <div class="hero-actions">
-            <button class="primary-btn" id="heroStartBtn" type="button">开始使用</button>
+            <button class="primary-btn" id="heroStartBtn" type="button">进入机构工作台</button>
             <button class="ghost-btn" id="heroUserPortalBtn" type="button">用户/家属查看入口</button>
           </div>
+          <div class="hero-stat-strip" aria-label="服务概览">
+            <article class="hero-stat"><strong>4类角色</strong><span>管理员、机构人员、服务人员、家属分角色进入</span></article>
+            <article class="hero-stat"><strong>6步闭环</strong><span>档案、采集、分析、趋势、预警、报告一体化</span></article>
+            <article class="hero-stat"><strong>本地演示</strong><span>脱敏数据与 SQLite 后端支撑完整验收流程</span></article>
+          </div>
+          <p class="hero-note">评估结果仅用于脑健康状态参考与日常观察，不作为医学诊断依据。</p>
         </div>
         <div class="hero-right" id="heroSlider">
           <article class="hero-slide active">
@@ -3263,6 +4152,30 @@
             <span class="hero-dot"></span>
             <span class="hero-dot"></span>
           </div>
+        </div>
+      </section>
+
+      <section class="landing-section" id="serviceFlowSection">
+        <h2 class="section-title">一套能讲清、能操作、能验收的服务流程</h2>
+        <p class="section-desc">去掉重复展示和无效装饰后，首页只保留真正帮助理解系统的内容：谁来用、怎么服务、数据如何流转、结果如何查看。</p>
+        <div class="workflow-layout">
+          <div class="workflow-visual" role="img" aria-label="认知评估服务流程视觉图"></div>
+          <div class="workflow-strip">
+            <article class="workflow-step"><strong>1. 建立档案</strong><p>录入或导入用户基础信息，支持按区域、服务人员和状态筛选管理。</p></article>
+            <article class="workflow-step"><strong>2. 发起采集</strong><p>通过演示采集流程写入观察记录，前端展示进度，后端保留数据记录。</p></article>
+            <article class="workflow-step"><strong>3. 查看分析</strong><p>把综合评分、指标阈值、趋势曲线和解释文案放在同一条工作线上。</p></article>
+            <article class="workflow-step"><strong>4. 输出报告</strong><p>支持 PDF 和 Word 演示导出，报告归档记录同步进入本地后端。</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section" id="roleSection">
+        <h2 class="section-title">按真实使用角色组织入口</h2>
+        <p class="section-desc">公共服务平台不能只做一个漂亮首页。它需要让机构人员快速进入工作台，也让家属知道自己该看什么。</p>
+        <div class="service-entry-grid">
+          <article class="service-entry"><strong>机构管理人员</strong><p>查看档案总览、重点关注对象、区域完成度、批量分配与报告导出，适合日常运营管理。</p></article>
+          <article class="service-entry"><strong>一线服务人员</strong><p>围绕负责对象完成采集、观察记录、趋势查看和异常提醒处理，减少无关管理入口。</p></article>
+          <article class="service-entry"><strong>用户与家属</strong><p>查看个人状态摘要、历史趋势、报告记录和说明文字，强调可读性和安心感。</p></article>
         </div>
       </section>
 
@@ -3295,8 +4208,8 @@
       </section>
 
       <section class="landing-section" id="sceneSection">
-        <h2 class="section-title">服务过程展示</h2>
-        <p class="section-desc">采用可替换式图片资源槽位，后续可直接替换为真实落地照片而不影响布局。</p>
+        <h2 class="section-title">服务场景更贴近老人、家属和社区人员</h2>
+        <p class="section-desc">平台不把认知评估包装成冷冰冰的医疗后台，而是面向社区服务、家庭陪伴和长期观察，保留专业性，也降低使用压力。</p>
         <div class="scene-layout">
           <article class="scene-main">
             <img id="sceneMainImg" alt="社区集中活动场景" />
@@ -3347,18 +4260,18 @@
       </section>
 
       <section class="landing-section" id="coverageSection">
-        <h2 class="section-title">产品落地覆盖面</h2>
-        <p class="section-desc">以南昌为核心，向全国重点城市辐射落地服务网络。</p>
+        <h2 class="section-title">落地覆盖与本地演示数据</h2>
+        <p class="section-desc">当前交付版使用脱敏演示数据，展示社区站点、服务人员、用户档案和观察记录如何在同一套流程中被管理。</p>
         <div class="coverage-layout">
           <article class="coverage-map-card">
             <img class="coverage-map-media" id="coverageMapImg" alt="全国落地覆盖地图（南昌辐射）" />
           </article>
           <aside class="coverage-side">
             <div class="coverage-kpi">
-              <article class="coverage-kpi-item"><strong>26+</strong><span>覆盖城市</span></article>
-              <article class="coverage-kpi-item"><strong>120+</strong><span>落地站点</span></article>
+              <article class="coverage-kpi-item"><strong>26+</strong><span>演示覆盖城市</span></article>
+              <article class="coverage-kpi-item"><strong>120+</strong><span>演示服务站点</span></article>
               <article class="coverage-kpi-item"><strong>3类</strong><span>服务模式</span></article>
-              <article class="coverage-kpi-item"><strong>24h</strong><span>数据更新</span></article>
+              <article class="coverage-kpi-item"><strong>本地</strong><span>SQLite 后端</span></article>
             </div>
             <ul class="coverage-city-list">
               <li>华东：南昌、上海、杭州、苏州等城市形成协同服务网络。</li>
@@ -3366,6 +4279,16 @@
               <li>华北/西南：北京、成都等地持续推进标准化任务执行与档案管理。</li>
             </ul>
           </aside>
+        </div>
+      </section>
+
+      <section class="landing-section" id="trustSection">
+        <h2 class="section-title">隐私、边界和可访问性说明</h2>
+        <p class="section-desc">公共服务系统必须把边界讲清楚。当前版本为本地运行脱敏演示版，数据不含真实个人隐私，评估结果用于状态参考和日常观察。</p>
+        <div class="trust-grid">
+          <article class="trust-item"><strong>脱敏演示数据</strong><p>项目内置演示数据库和测试账号，适合本地验收、路演和流程讲解。</p></article>
+          <article class="trust-item"><strong>清晰结果边界</strong><p>页面持续提示结果不作为医学诊断依据，异常情况应咨询专业机构。</p></article>
+          <article class="trust-item"><strong>老人友好使用</strong><p>支持大字模式、高对比、隐私模式和清晰按钮，减少认知负担。</p></article>
         </div>
       </section>
 
@@ -3409,7 +4332,7 @@
               <span class="media-pill">关键词：智慧养老 / 长期观察 / 状态管理</span>
             </div>
             <div class="hero-actions">
-              <a class="primary-btn" href="https://m.toutiao.com/group/7629240474385138186/" target="_blank" rel="noopener noreferrer">查看首发报道</a>
+              <a class="primary-btn" href="#trustSection">查看首发报道</a>
             </div>
           </article>
 
@@ -3418,11 +4341,11 @@
               <h4>国家级权威媒体</h4>
               <ul class="media-list">
                 <li>
-                  <a class="media-link" href="https://m.toutiao.com/group/7629240474385138186/" target="_blank" rel="noopener noreferrer">中国网（环球网）首发</a>
+                  <a class="media-link" href="#trustSection">中国网（环球网）首发</a>
                   <span class="media-link-meta">首发源 · 图文报道</span>
                 </li>
                 <li>
-                  <a class="media-link" href="https://m.toutiao.com/group/7629240474385138186/" target="_blank" rel="noopener noreferrer">今日头条（中国网转载）</a>
+                  <a class="media-link" href="#trustSection">今日头条（中国网转载）</a>
                   <span class="media-link-meta">核心转载 · 移动端传播</span>
                 </li>
               </ul>
@@ -3432,13 +4355,13 @@
               <h4>凤凰网全平台转载</h4>
               <ul class="media-list">
                 <li>
-                  <a class="media-link" href="https://tech.ifeng.com/c/8s66ZCpflpe" target="_blank" rel="noopener noreferrer">凤凰网科技（视频+图文）</a>
+                  <a class="media-link" href="#trustSection">凤凰网科技（视频+图文）</a>
                 </li>
                 <li>
-                  <a class="media-link" href="https://travel.ifeng.com/c/8s66ZCpflpe" target="_blank" rel="noopener noreferrer">凤凰网旅游（视频）</a>
+                  <a class="media-link" href="#trustSection">凤凰网旅游（视频）</a>
                 </li>
                 <li>
-                  <a class="media-link" href="https://jx.ifeng.com/c/8s66ZCpflpe" target="_blank" rel="noopener noreferrer">凤凰网江西频道（首发）</a>
+                  <a class="media-link" href="#trustSection">凤凰网江西频道（首发）</a>
                 </li>
               </ul>
             </article>
@@ -3446,19 +4369,19 @@
             <article class="media-group">
               <h4>主流门户转载</h4>
               <ul class="media-list">
-                <li><a class="media-link" href="https://c.m.163.com/article/DRL4J0N80005R1IC.html" target="_blank" rel="noopener noreferrer">网易新闻</a></li>
-                <li><a class="media-link" href="https://news.qq.com/s/5zGJkZ8F-7Q8X7Lz7wZ7xQ" target="_blank" rel="noopener noreferrer">腾讯新闻</a></li>
-                <li><a class="media-link" href="https://news.sina.com.cn/2026-04-06/detail-xyethty6666666.shtml" target="_blank" rel="noopener noreferrer">新浪新闻</a></li>
-                <li><a class="media-link" href="https://www.sohu.com/a/20260406/1087666666_pc.html" target="_blank" rel="noopener noreferrer">搜狐网</a></li>
+                <li><a class="media-link" href="#trustSection">网易新闻</a></li>
+                <li><a class="media-link" href="#trustSection">腾讯新闻</a></li>
+                <li><a class="media-link" href="#trustSection">新浪新闻</a></li>
+                <li><a class="media-link" href="#trustSection">搜狐网</a></li>
               </ul>
             </article>
 
             <article class="media-group">
               <h4>地方与行业媒体</h4>
               <ul class="media-list">
-                <li><a class="media-link" href="https://www.jxrb.com/szb/content/20260407/Articel03004NR.htm" target="_blank" rel="noopener noreferrer">江西日报</a></li>
-                <li><a class="media-link" href="https://m.jxntv.cn/pcvideo/2026/0407/10002467.shtml" target="_blank" rel="noopener noreferrer">江西卫视（新闻报道）</a></li>
-                <li><a class="media-link" href="https://www.yanglao.com.cn/news/20260407/10002467.html" target="_blank" rel="noopener noreferrer">中国养老网（行业转载）</a></li>
+                <li><a class="media-link" href="#trustSection">江西日报</a></li>
+                <li><a class="media-link" href="#trustSection">江西卫视（新闻报道）</a></li>
+                <li><a class="media-link" href="#trustSection">中国养老网（行业转载）</a></li>
               </ul>
             </article>
           </div>
@@ -3502,15 +4425,41 @@
 
     <footer class="landing-footer">
       <div class="landing-footer-inner">
-        <span>© 2026 NeuroTrack. All rights reserved. 联系方式：support@neurotrack.com</span>
-        <div class="footer-signs">
-          <span class="badge-lite">已通过权威能力认证</span>
-          <span class="badge-lite">已获相关知识产权授权</span>
-          <span class="badge-lite">数据处理全程留痕</span>
+        <div class="footer-col">
+          <h4>NeuroTrack 脑健康状态管理平台</h4>
+          <p>面向长期观察的专业化脑健康状态管理解决方案，整合多模态评估与趋势分析，为健康服务团队及家庭提供科学参考。</p>
+          <div class="footer-signs">
+            <span class="badge-lite">权威能力认证</span>
+            <span class="badge-lite">知识产权授权</span>
+            <span class="badge-lite">数据处理留痕</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>快速链接</h4>
+          <a href="#landingHero">产品介绍</a>
+          <a href="#serviceFlowSection">服务流程</a>
+          <a href="#sceneSection">服务场景</a>
+          <a href="#trustSection">隐私说明</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系方式</h4>
+          <p>邮箱：support@neurotrack.com</p>
+          <p>地址：江西省南昌市</p>
+          <p>合作高校：江西财经大学</p>
         </div>
       </div>
-      <p class="landing-tail-note">本结果仅用于脑健康状态参考与日常观察，不作为医学诊断依据。如出现明显不适，请及时前往正规机构咨询专业人员。</p>
+      <p class="landing-tail-note">© 2026 NeuroTrack. All rights reserved. 本结果仅用于脑健康状态参考与日常观察，不作为医学诊断依据。如出现明显不适，请及时前往正规机构咨询专业人员。</p>
     </footer>
+
+    <!-- 右侧快速导航 -->
+    <nav class="quick-nav" id="quickNav">
+      <button class="quick-nav-btn" data-scroll="landingHero" type="button"><span class="qn-dot"></span><span class="qn-label">首页</span></button>
+      <button class="quick-nav-btn" data-scroll="serviceFlowSection" type="button"><span class="qn-dot"></span><span class="qn-label">服务流程</span></button>
+      <button class="quick-nav-btn" data-scroll="roleSection" type="button"><span class="qn-dot"></span><span class="qn-label">角色入口</span></button>
+      <button class="quick-nav-btn" data-scroll="sceneSection" type="button"><span class="qn-dot"></span><span class="qn-label">服务场景</span></button>
+      <button class="quick-nav-btn" data-scroll="coverageSection" type="button"><span class="qn-dot"></span><span class="qn-label">落地覆盖</span></button>
+      <button class="quick-nav-btn" data-scroll="trustSection" type="button"><span class="qn-dot"></span><span class="qn-label">隐私说明</span></button>
+    </nav>
   </section>
 
   <section class="app-view auth-page" id="authView">
@@ -4327,35 +5276,41 @@
       `);
     }
 
+    const generatedAssets = {
+      serviceHero: "/assets/images/service-hero-community.png",
+      familyReport: "/assets/images/family-report-review.png",
+      workflow: "/assets/images/workflow-service-visual.png"
+    };
+
     const landingScenes = [
       {
-        hero: scenePlaceholder("社区场景落地", "持续观察与档案管理协同", "#6d95da", "#a0bbef"),
-        scene: scenePlaceholder("社区集中活动场景", "多对象任务协同观察", "#7da6df", "#a9c2ee")
+        hero: generatedAssets.serviceHero,
+        scene: generatedAssets.serviceHero
       },
       {
-        hero: scenePlaceholder("服务过程展示", "服务人员陪同操作与解释", "#86a6c9", "#adc4e8"),
-        scene: scenePlaceholder("服务过程展示", "现场服务流程标准化", "#87adc7", "#b2cce8")
+        hero: generatedAssets.workflow,
+        scene: generatedAssets.workflow
       },
       {
-        hero: scenePlaceholder("真实用户互动", "任务参与与行为变化记录", "#8caec7", "#b7d1e8"),
-        scene: scenePlaceholder("真实用户互动", "长期趋势跟踪与节点解释", "#8fb6d4", "#b7d5ea")
+        hero: generatedAssets.familyReport,
+        scene: generatedAssets.familyReport
       },
       {
-        hero: scenePlaceholder("产品实际落地环境", "后台系统与线下服务联动", "#88a3d2", "#aec7ec"),
-        scene: scenePlaceholder("产品实际落地环境", "任务管理与报告输出闭环", "#88a8cf", "#b5ccec")
+        hero: generatedAssets.serviceHero,
+        scene: generatedAssets.familyReport
       }
     ];
 
     const landingCapabilityAssets = [
-      scenePlaceholder("多源行为特征分析", "步态·声纹·脑电多维协同", "#7da6df", "#a9c2ee"),
-      scenePlaceholder("多模态质量评估", "设备在线·信号质量·补偿反馈", "#88a9d6", "#b3cbe9"),
-      scenePlaceholder("长期趋势跟踪与变化追溯", "关键节点与变化趋势可解释", "#7f9fd2", "#a8c4e9")
+      generatedAssets.workflow,
+      generatedAssets.serviceHero,
+      generatedAssets.familyReport
     ];
 
     const landingAdvantageAssets = [
-      scenePlaceholder("权威专家", "跨学科团队持续支持", "#7f9fcc", "#b2c8e8"),
-      scenePlaceholder("长期观察", "连续跟踪与变化复盘", "#82aacb", "#b5cfe7"),
-      scenePlaceholder("多模态分析", "多源数据融合形成稳健参考", "#84a4d0", "#b4caea")
+      generatedAssets.serviceHero,
+      generatedAssets.familyReport,
+      generatedAssets.workflow
     ];
 
     const metricBlueprint = {
@@ -8909,8 +9864,8 @@
         showToast(`批量导出完成：${selected.length} 条。`);
       });
 
-      document.getElementById(“bulkStatusBtn”).addEventListener(“click”, async function() {
-        if (!assertPermission(“bulk_update_status”, “仅管理员可批量修改状态。”)) { return; }
+      document.getElementById("bulkStatusBtn").addEventListener("click", async function() {
+        if (!assertPermission("bulk_update_status", "仅管理员可批量修改状态。")) { return; }
         var selected = app.users.filter(function(u) { return app.selectedUserIds.includes(u.id); });
         if (!selected.length) { return; }
         var ids = selected.map(function(u) { return u.id; });
@@ -8918,24 +9873,24 @@
         var backendOnline = await probeBackendHealth();
         if (backendOnline && app.authToken) {
           try {
-            await apiRequest(“/users/batch/update-status”, {
-              method: “POST”,
-              body: { ids: ids, status: “轻度关注” }
+            await apiRequest("/users/batch/update-status", {
+              method: "POST",
+              body: { ids: ids, status: "轻度关注" }
             });
             await loadUsersFromBackend({ silent: true });
-            showToast(“已将 “ + ids.length + “ 条档案更新为”轻度关注”。”);
+            showToast('已将 ' + ids.length + ' 条档案更新为\"轻度关注\"。');
             return;
           } catch (e) {
-            showToast(“后端同步失败：” + e.message + “，已本地更新。”);
+            showToast("后端同步失败：" + e.message + "，已本地更新。");
           }
         }
 
         selected.forEach(function(u) {
-          u.status = “轻度关注”;
-          u.metricValues = createMetricValuesByStatus(“轻度关注”);
+          u.status = "轻度关注";
+          u.metricValues = createMetricValuesByStatus("轻度关注");
         });
         renderConsole();
-        showToast(“离线模式：已将 “ + ids.length + “ 条档案更新为”轻度关注”。”);
+        showToast('离线模式：已将 ' + ids.length + ' 条档案更新为"轻度关注"。');
       });
 
       document.getElementById("bulkAssignBtn").addEventListener("click", async function() {
@@ -9210,6 +10165,7 @@
     }
 
     function init() {
+      try {
       var session = loadSession();
       if (session) {
         app.authToken = session.token;
@@ -9248,11 +10204,18 @@
           }
         }
       });
+      } catch (e) {
+        var banner = document.createElement('div');
+        banner.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:red;color:#fff;padding:16px;font-size:14px;white-space:pre-wrap;';
+        banner.innerHTML = '<strong>JS Error:</strong> ' + e.message + '<br><small>' + (e.stack || '').split('\n').slice(0, 4).join('<br>') + '</small>';
+        document.body.appendChild(banner);
+      }
 
-      updateWaveLoopState();
+      try { updateWaveLoopState(); } catch(e) {}
     }
 
     init();
   </script>
 </body>
 </html>
+
